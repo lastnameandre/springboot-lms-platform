@@ -48,7 +48,7 @@ Java 17 • Spring Boot • Spring Security • Thymeleaf • Hibernate • JPA 
 
 ### Home Page
 
-![Home](screenshots/home.png)
+![Home](screenshots/home-page.png)
 
 ### Student Dashboard
 
@@ -64,7 +64,7 @@ Java 17 • Spring Boot • Spring Security • Thymeleaf • Hibernate • JPA 
 
 ### Quiz Page
 
-![Quiz](screenshots/quiz-page.png)
+![Quiz](screenshots/quiz-preview.png)
 
 ---
 
@@ -77,15 +77,25 @@ Java 17 • Spring Boot • Spring Security • Thymeleaf • Hibernate • JPA 
 ## 📊 Workflow
 
 User Registration
+
 ↓
+
 Choose Course
+
 ↓
+
 Enroll
+
 ↓
+
 Complete Lessons
+
 ↓
+
 Take Quiz
+
 ↓
+
 Receive Certificate
 
 ---
@@ -104,9 +114,9 @@ localhost:8080
 
 ## 🔐 Demo Roles
 
-Student Account
-Teacher Account
-Admin Account
+- Student Account
+- Teacher Account
+- Admin Account
 
 ---
 
@@ -116,4 +126,3 @@ Admin Account
 * Internal employee training system
 * Coaching / mentoring portal
 * School management LMS
-* Fiverr portfolio project
