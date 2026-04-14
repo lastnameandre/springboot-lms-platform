@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Learning Platform</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}" />
+</head>
+<body class="page-grid">
+<!-- Header -->
+<header th:replace="~{/fragments/header :: header}"></header>
+
+<section class="banner">
+    <h1>Welcome to E-Learning Platform</h1>
+    <p>Learn anywhere, anytime with our courses and interactive lessons.</p>
+    <div class="cta-buttons">
+        <a th:href="@{/courses}" class="btn">Browse Courses</a>
+        <a th:href="@{/register}" class="btn">Sign Up</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Why Choose Us</h2>
+    <ul>
+        <li>Flexible learning at your own pace</li>
+        <li>Track your progress and achievements</li>
+        <li>Teacher dashboard for personalized guidance</li>
+        <li>Certificates of completion for courses</li>
+        <li>Interactive quizzes after each lesson</li>
+        <li>Final course assessment with certification</li>
+        <li>Personalized learning recommendations</li>
+        <li>Secure authentication and role-based access</li>
+        <li>Real-time progress tracking dashboard</li>
+    </ul>
+</section>
+
+<footer th:replace="~{/fragments/footer :: footer}">
+</footer>
+</body>
+</html>

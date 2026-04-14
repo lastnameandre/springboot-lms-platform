@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${lesson.title}">Lesson View</title>
+
+    <link rel="stylesheet" th:href="@{/css/lesson-form.css}">
+    <link rel="stylesheet" th:href="@{/css/lesson-actions.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="form-wrapper">
+
+        <h2 class="form-title" th:text="${lesson.title}">
+            Lesson Title
+        </h2>
+
+        <div class="form-group">
+            <label>Course</label>
+            <div>
+                <span th:text="${course.title}">Course Title</span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+
+            <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/edit
+                         (courseId=${course.id},lessonId=${lesson.id})}"
+               class="btn-primary">
+                Edit
+            </a>
+
+            <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz
+                         (courseId=${course.id},lessonId=${lesson.id})}"
+               class="btn-secondary">
+                Manage Quiz
+            </a>
+
+            <a th:href="@{/teacher/courses/{courseId}
+                         (courseId=${course.id})}"
+               class="btn-secondary">
+                ← Back to Course
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="lesson-content-display">
+        <div th:if="${lesson.content == null or #strings.isEmpty(lesson.content)}">
+            <em>No content yet.</em>
+        </div>
+        <div th:if="${lesson.content != null and !#strings.isEmpty(lesson.content)}"
+             th:utext="${lesson.content}">
+        </div>
+    </div>
+</main>
+</body>
+</html>

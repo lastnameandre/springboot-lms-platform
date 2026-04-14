@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${answerOption.id == null} ? 'Add Answer' : 'Edit Answer'">Answer Form</title>
+    <link rel="stylesheet" th:href="@{/css/answer.css}">
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <div class="form-wrapper">
+
+        <h2 th:text="${answerOption.id == null} ? 'Add New Answer' : 'Edit Answer'">Answer</h2>
+
+        <!-- CREATE -->
+        <form th:if="${answerOption.id == null}"
+              th:action="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions/{questionId}/answers
+                  (courseId=${courseId}, lessonId=${lessonId}, questionId=${question.id})}"
+              th:object="${answerOption}"
+              method="post"
+              class="answer-form">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}" />
+
+            <!-- TEXT -->
+            <div class="form-group">
+                <label>Answer Text</label>
+                <input type="text"
+                       th:field="*{text}"
+                       placeholder="Enter answer text"
+                       class="form-input" />
+            </div>
+
+            <!-- CORRECT -->
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox"
+                           th:field="*{correct}" />
+                    Correct Answer
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Save Answer</button>
+            </div>
+
+        </form>
+
+
+        <!-- EDIT -->
+        <form th:if="${answerOption.id != null}"
+              th:action="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions/{questionId}/answers/{answerId}
+                  (courseId=${courseId}, lessonId=${lessonId}, questionId=${question.id}, answerId=${answerOption.id})}"
+              th:object="${answerOption}"
+              method="post"
+              class="answer-form">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}" />
+
+            <!-- TEXT -->
+            <div class="form-group">
+                <label>Answer Text</label>
+                <input type="text"
+                       th:field="*{text}"
+                       placeholder="Enter answer text"
+                       class="form-input" />
+            </div>
+
+            <!-- CORRECT -->
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox"
+                           th:field="*{correct}" />
+                    Correct Answer
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Update Answer</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

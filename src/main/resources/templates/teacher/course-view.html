@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+<head>
+    <meta charset="UTF-8">
+    <title>courses</title>
+    <link rel="stylesheet" th:href="@{/css/courses-table.css}">
+</head>
+<main layout:fragment="content">
+
+    <h2 th:text="${course.title}"></h2>
+    <p th:text="${course.description}"></p>
+    <select th:field="${course.status}">
+        <option th:each="st : ${T(home.e_learning.util.CourseStatus).values()}"
+                th:value="${st}"
+                th:text="${st}">
+        </option>
+    </select>
+    <hr>
+
+    <h3>📚 Lessons</h3>
+
+    <a th:href="@{/teacher/courses/{id}/lessons/new(id=${course.id})}">
+        + Add Lesson
+    </a>
+
+    <ul>
+        <li th:each="lesson : ${lessons}">
+            <span th:text="${lesson.title}"></span>
+
+            <a th:href="@{/teacher/courses/{cId}/lessons/{lId}/edit(
+            cId=${course.id},
+            lId=${lesson.id})}">
+                Edit
+            </a>
+
+            <form th:action="@{/teacher/courses/{cId}/lessons/{lId}/delete(
+                cId=${course.id},
+                lId=${lesson.id})}"
+                  method="post"
+                  style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h3>👨‍🎓 Enrolled Students</h3>
+
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Status</th>
+            <th>Enrolled At</th>
+        </tr>
+
+        <tr th:each="enrollment : ${students}">
+            <td th:text="${enrollment.student.username}"></td>
+            <td th:text="${enrollment.status}"></td>
+            <td th:text="${#temporals.format(enrollment.enrolledAt, 'dd.MM.yyyy HH:mm')}"></td>
+        </tr>
+    </table>
+
+</main>
+</body>
+</html>

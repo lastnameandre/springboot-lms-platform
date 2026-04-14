@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profile</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <h2>Edit Profile</h2>
+
+    <div class="profile-container">
+
+        <form th:action="@{/profile/edit}" th:object="${userForm}" method="post">
+
+            <input type="hidden" th:csrf/>
+
+            <div>
+                <label>Name</label>
+                <input type="text" th:field="*{name}" required>
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input type="email" th:field="*{email}" required>
+                <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            </div>
+
+            <div>
+                <label>New Password</label>
+                <input type="password" th:field="*{password}">
+                <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+                <small>Leave empty if you don’t want to change password</small>
+            </div>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <p th:if="${successMessage}" th:text="${successMessage}"></p>
+
+    </div>
+
+</main>
+
+</body>
+</html>

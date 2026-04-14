@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+    <link rel="stylesheet" th:href="@{/css/quiz.css}">
+</head>
+<body>
+<main layout:fragment="content">
+    <h2 th:text="${attempt.quiz.title}">Quiz Title</h2>
+    <h3>Score: <span th:text="${attempt.score}">0</span>%</h3>
+
+    <div th:each="a : ${attempt.answers}">
+        <div class="question-result" th:classappend="${a.correct} ? ' correct' : ' incorrect'">
+            <p class="question-text" th:text="${a.question.text}">Question text</p>
+
+            <p class="selected-answer">
+                Selected:
+                <span th:text="${a.selectedOption.text}">Selected answer</span>
+            </p>
+
+            <p class="correct-answer" th:if="${!a.correct}">
+                Correct:
+                <span th:text="${correctAnswers[a.question.id].text}">Correct answer</span>
+            </p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

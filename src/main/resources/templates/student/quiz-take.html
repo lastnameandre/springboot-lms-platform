@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${attempt.quiz.title}">Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/quiz.css}">
+</head>
+<body>
+<main layout:fragment="content">
+    <p>Time left: <span id="timer"></span></p>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        let timeLimit = [[${timeLimit}]]; // хвилини
+        let startTime = new Date('[[${startTime}]]'); // старт часу
+        let endTime = new Date(startTime.getTime() + timeLimit*60*1000);
+
+        function updateTimer() {
+            let now = new Date();
+            let diff = endTime - now;
+            if(diff <= 0){
+                alert('Time is up! Submitting quiz automatically.');
+                document.getElementById('quizForm').submit();
+                return;
+            }
+            let minutes = Math.floor(diff / 1000 / 60);
+            let seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById('timer').textContent = minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+        /*]]>*/
+    </script>
+    <h2 th:text="${attempt.quiz.title}">Quiz Title</h2>
+    <form th:action="@{/student/quiz/{id}/submit(id=${attempt.id})}" method="post" id="quizForm">
+        <div th:each="q,iterStat : ${attempt.quiz.questions}">
+            <div class="question-card">
+                <p><strong th:text="'Q' + ${iterStat.index + 1} + ': ' + ${q.text}"></strong></p>
+                <div class="options">
+                    <div th:each="opt : ${q.answers}">
+                        <label>
+                            <input type="radio"
+                                   th:name="'question_' + ${q.id}"
+                                   th:value="${opt.id}"/>
+                            <span th:text="${opt.text}"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">Submit</button>
+    </form>
+</main>
+</body>
+</html>

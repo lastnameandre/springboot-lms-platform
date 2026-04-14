@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" th:href="@{css/login.css}">
+<body>
+
+<h2>Login</h2>
+
+<form th:action="@{/login}" method="post">
+    <input type="hidden" th:csrf/>
+
+
+    <input name="username" placeholder="Username"/>
+    <input type="password" name="password" placeholder="Password"/>
+
+    <button type="submit">Login</button>
+</form>
+
+
+<div>
+    <p th:if="${param.error != null and param.error[0] == 'bad_credentials'}">
+        ❌ Wrong username or password
+    </p>
+
+    <p th:if="${param.error == 'locked'}">
+        🔒 Account is disabled
+    </p>
+</div>
+
+</body>
+</html>

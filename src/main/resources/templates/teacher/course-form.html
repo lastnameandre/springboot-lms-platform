@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <meta charset="UTF-8">
+  <title>courses</title>
+  <link rel="stylesheet" th:href="@{/css/course-form.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+  <div class="form-card">
+
+    <h2 th:text="${course.id == null} ? 'Create Course' : 'Edit Course'"></h2>
+
+    <form th:action="@{/teacher/courses}"
+          th:object="${course}"
+          method="post">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" th:field="*{title}" required/>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea th:field="*{description}" rows="5"></textarea>
+      </div>
+
+      <button type="submit" class="btn-save">Save</button>
+
+    </form>
+
+  </div>
+
+</main>
+</body>
+</html>

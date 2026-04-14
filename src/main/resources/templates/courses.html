@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+    <link rel="stylesheet" th:href="@{/css/courses-public.css}">
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <h2>📚 Available Courses</h2>
+
+    <!-- Форма пошуку -->
+    <form th:action="@{/courses}" method="get">
+        <input type="text" name="q" th:value="${q}" placeholder="Search courses..." />
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="courses-container">
+        <div th:each="course : ${courses.content}" class="course-card">
+            <h3 th:text="${course.title}">Course Title</h3>
+            <p th:text="${course.description}">Course description...</p>
+            <p>
+                <strong>Teacher:</strong>
+                <span th:text="${course.teacher.name}">Teacher Name</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Пагінація -->
+    <div class="pagination"
+         th:if="${totalPages > 1}"
+         style="margin-top:1.5rem; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+
+        <!-- Prev -->
+        <a th:if="${currentPage > 0}"
+           th:href="@{/courses(page=${currentPage - 1}, q=${q})}">
+            &laquo; Prev
+        </a>
+
+        <!-- Номери сторінок -->
+        <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+
+            <!-- Не поточна сторінка -->
+            <a th:if="${i != currentPage}"
+               th:href="@{/courses(page=${i}, q=${q})}"
+               th:text="${i + 1}">
+            </a>
+
+            <!-- Поточна сторінка -->
+            <span th:if="${i == currentPage}"
+                  th:text="${i + 1}"
+                  style="font-weight:bold; padding:0.3rem 0.6rem; border-radius:4px; background:#eee;">
+            </span>
+
+        </span>
+
+        <!-- Next -->
+        <a th:if="${currentPage < totalPages - 1}"
+           th:href="@{/courses(page=${currentPage + 1}, q=${q})}">
+            Next &raquo;
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

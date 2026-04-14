@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <h1>⚙ Admin Dashboard</h1>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h2 th:text="${userCount}"></h2>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 th:text="${adminCount}"></h2>
+            <p>Admins</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 th:text="${teacherCount}"></h2>
+            <p>Teachers</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 th:text="${studentCount}"></h2>
+            <p>Students</p>
+        </div>
+
+    </div>
+
+    <h2>👤 Latest Users</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+        </tr>
+
+        <tr th:each="u : ${latestUsers}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.email}"></td>
+        </tr>
+
+    </table>
+
+    <div class="quick-actions">
+        <a th:href="@{/admin/users}" class="btn-primary">
+            👥 Manage Users
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

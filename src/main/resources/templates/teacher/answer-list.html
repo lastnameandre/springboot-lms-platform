@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Answers</title>
+    <link rel="stylesheet" th:href="@{/css/answer.css}"/>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <div class="form-wrapper">
+
+        <h2 th:text="'Answers for: ' + ${question.text}">Answers</h2>
+
+        <!--  Answer List -->
+        <div th:if="${answers != null and !#lists.isEmpty(answers)}">
+            <div th:each="ao : ${answers}" class="answer-card">
+                <div class="answer-text">
+                    <span th:text="${ao.text}">Answer text</span>
+                    <span th:if="${ao.correct}" class="correct-label">(Correct)</span>
+                </div>
+
+                <div class="answer-actions">
+                    <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions/{questionId}/answers/{answerId}/edit
+                                 (courseId=${courseId},lessonId=${lessonId},questionId=${question.id},answerId=${ao.id})}"
+                       class="btn-secondary">Edit</a>
+
+                    <form th:action="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions/{questionId}/answers/{answerId}/delete
+                                     (courseId=${courseId},lessonId=${lessonId},questionId=${question.id},answerId=${ao.id})}"
+                          method="post" style="display:inline">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                        <button type="submit" class="btn-secondary">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!--  Add New Answer Button  -->
+        <div style="margin-top: 1rem;">
+            <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions/{questionId}/answers/new
+                         (courseId=${courseId},lessonId=${lessonId},questionId=${question.id})}"
+               class="btn-primary">+ Add New Answer</a>
+
+            <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz(courseId=${courseId},lessonId=${lessonId})}"
+               class="btn-secondary" style="margin-left: 10px;">← Back to Quiz</a>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

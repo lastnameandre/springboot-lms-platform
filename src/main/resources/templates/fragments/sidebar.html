@@ -1,0 +1,32 @@
+<aside th:fragment="sidebar" class="sidebar">
+
+    <div class="sidebar-logo">
+        📘 E-Learning
+    </div>
+
+    <nav>
+        <a th:href="@{/dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/profile}">👤 Profile</a>
+    </nav>
+
+    <!-- Student -->
+    <div sec:authorize="hasRole('STUDENT')" class="role-section">
+        <h4>🎓 Student</h4>
+        <a th:href="@{/student/courses}">Browse Courses</a>
+        <a th:href="@{/student/enrollments}">My Enrollments</a>
+    </div>
+
+    <!-- Teacher -->
+    <div sec:authorize="hasRole('TEACHER')" class="role-section">
+        <h4>👨‍🏫 Teacher</h4>
+        <a th:href="@{/teacher/courses}">My Teaching Courses</a>
+        <a th:href="@{/teacher/courses/new}">Create Course</a>
+    </div>
+
+    <!-- Admin -->
+    <div sec:authorize="hasRole('ADMIN')" class="role-section">
+        <h4>⚙ Admin</h4>
+        <a th:href="@{/admin/users}">Users</a>
+    </div>
+
+</aside>

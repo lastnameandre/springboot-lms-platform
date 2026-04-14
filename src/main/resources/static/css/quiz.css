@@ -1,0 +1,46 @@
+/* Основний контейнер */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Блок з результатом питання */
+.question-result {
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+/* Для правильних відповідей */
+.question-result.correct {
+    border-color: #4CAF50;
+    background-color: #e8f5e9;
+}
+
+/* Для неправильних відповідей */
+.question-result.incorrect {
+    border-color: #f44336;
+    background-color: #fdecea;
+}
+
+/* Текст питання */
+.question-text {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Вибрана відповідь */
+.selected-answer span {
+    font-style: italic;
+}
+
+/* Правильна відповідь */
+.correct-answer span {
+    font-weight: bold;
+    color: #4CAF50;
+}

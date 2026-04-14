@@ -1,0 +1,87 @@
+/* ===== Form Wrapper ===== */
+
+.form-wrapper {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* ===== Title ===== */
+
+.form-title {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* ===== Form Group ===== */
+
+.form-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #34495e;
+}
+
+/* ===== Inputs ===== */
+
+.form-group input,
+.form-group textarea {
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+/* ===== Buttons ===== */
+
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.7rem;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-secondary {
+    background: #bdc3c7;
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #95a5a6;
+}

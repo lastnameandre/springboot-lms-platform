@@ -1,0 +1,57 @@
+* {                                     /* застосовується до всіх елементів */
+    box-sizing: border-box;              /* коректний розрахунок розмірів */
+    font-family: Arial, sans-serif;      /* простий системний шрифт */
+}
+
+body {                                  /* вся сторінка */
+    margin: 0;                           /* прибираємо стандартні відступи */
+    height: 100vh;                       /* висота на весь екран */
+    display: flex;                       /* flex для центрування */
+    flex-direction: column;              /* елементи зверху вниз */
+    justify-content: center;             /* центр по вертикалі */
+    align-items: center;                 /* центр по горизонталі */
+    background: #f5f5f5;                 /* світло-сірий фон */
+}
+
+h2 {                                    /* заголовок Login */
+    margin-bottom: 16px;                 /* відступ вниз */
+    font-weight: normal;                 /* без жирного */
+}
+
+form {                                  /* форма логіну */
+    display: flex;                       /* flex-контейнер */
+    flex-direction: column;              /* поля одне під одним */
+    gap: 10px;                           /* відстань між елементами */
+    width: 260px;                        /* фіксована ширина */
+}
+
+input {                                 /* всі input */
+    padding: 8px;                        /* внутрішній відступ */
+    font-size: 14px;                     /* розмір тексту */
+    border: none;                        /* БЕЗ рамок */
+    background: #ffffff;                 /* білий фон */
+}
+
+input:focus {                           /* input у фокусі */
+    outline: none;                       /* прибрати стандартну рамку */
+}
+
+button {                                /* кнопка Login */
+    padding: 8px;                        /* внутрішній відступ */
+    font-size: 14px;                     /* розмір тексту */
+    border: none;                        /* без рамки */
+    background: #333;                    /* темний фон */
+    color: white;                        /* білий текст */
+    cursor: pointer;                     /* курсор-рука */
+}
+
+button:hover {                          /* наведення на кнопку */
+    background: #000;                    /* темніший фон */
+}
+
+div {                                   /* блок з повідомленням */
+    margin-top: 12px;                   /* відступ зверху */
+    font-size: 13px;                    /* трохи менший текст */
+    color: #c00;                        /* червоний колір */
+    text-align: center;                 /* вирівнювання по центру */
+}

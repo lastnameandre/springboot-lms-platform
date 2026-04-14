@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>My Courses</title>
+    <link rel="stylesheet" th:href="@{/css/courses-table.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+    <h2>My Courses</h2>
+    <a th:href="@{/teacher/courses/new}" class="btn-table btn-view" style="margin-bottom:1rem;">+ New Course</a>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="course : ${courses.content}">
+                <td th:text="${course.title}"></td>
+
+                <!-- STATUS COLUMN -->
+                <td>
+                    <span class="status-badge"
+                          th:classappend="' status-' + ${course.status.name().toLowerCase()}">
+                        <span th:text="${course.status}"></span>
+                    </span>
+                </td>
+
+                <td>
+                    <div class="table-actions">
+
+                        <a th:href="@{'/teacher/courses/' + ${course.id}}" class="btn-table btn-view">View</a>
+
+                        <a th:href="@{'/teacher/courses/edit/' + ${course.id}}"
+                           class="btn-table btn-edit"
+                           th:if="${course.status.name() == 'DRAFT'}">Edit</a>
+
+                        <form th:if="${course.status.name() == 'DRAFT'}"
+                              th:action="@{'/teacher/courses/' + ${course.id} + '/publish'}"
+                              method="post" style="display:inline;">
+                            <button class="btn-table btn-view">Publish</button>
+                        </form>
+
+                        <form th:if="${course.status.name() == 'PUBLISHED'}"
+                              th:action="@{'/teacher/courses/' + ${course.id} + '/archive'}"
+                              method="post" style="display:inline;">
+                            <button class="btn-table btn-delete">Archive</button>
+                        </form>
+
+                        <a th:href="@{'/teacher/courses/delete/' + ${course.id}}"
+                           class="btn-table btn-delete"
+                           th:if="${course.status.name() == 'DRAFT'}">Delete</a>
+
+                    </div>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(courses.content)}">
+                <td colspan="3" style="text-align:center;">No courses found</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" style="margin-top:1rem; display:flex; gap:0.5rem; align-items:center;">
+        <!-- Previous page -->
+        <a th:if="${currentPage > 0}"
+           th:href="@{/teacher/courses(page=${currentPage - 1})}"
+           class="btn-table btn-view">Previous</a>
+
+        <!-- Page numbers -->
+        <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+            <a th:if="${i != currentPage}"
+               th:href="@{/teacher/courses(page=${i})}"
+               th:text="${i + 1}"
+               class="btn-table btn-view"></a>
+            <span th:if="${i == currentPage}"
+                  th:text="${i + 1}"
+                  style="padding:0.4rem 0.6rem; font-weight:bold; border:1px solid #ccc; border-radius:4px; background:#eee;"></span>
+        </span>
+
+        <!-- Next page -->
+        <a th:if="${currentPage + 1 < totalPages}"
+           th:href="@{/teacher/courses(page=${currentPage + 1})}"
+           class="btn-table btn-view">Next</a>
+    </div>
+
+</main>
+</body>
+</html>

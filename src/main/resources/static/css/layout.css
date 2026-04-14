@@ -1,0 +1,176 @@
+/* ================= Grid layout ================= */
+.page-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr; /* sidebar + main content */
+    grid-template-rows: auto 1fr auto; /* header + content + footer */
+    grid-template-areas:
+        "header header"
+        "sidebar content"
+        "footer footer";
+    min-height: 100vh;
+    gap: 1rem;
+}
+
+/* ================= Header ================= */
+header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #2c3e50;
+    color: white;
+}
+
+header .logo a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.user-menu div,
+.user-menu span,
+.user-menu a,
+.user-menu button {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.user-menu a:hover {
+    text-decoration: underline;
+    color: #f0f0f0;
+}
+
+.user-menu form {
+    display: inline-flex;
+}
+main {
+    grid-area: content;
+    padding: 1.2rem 1.5rem;
+    background: #ecf0f1;
+}
+
+aside.sidebar {
+    grid-area: sidebar;
+    background: #34495e;
+    color: white;
+    padding: 1rem;
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+aside.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 0.3rem 0;
+}
+
+aside.sidebar a:hover {
+    color: #f0f0f0;
+    text-decoration: underline;
+}
+/* Role sections inside sidebar */
+.role-section {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Role title */
+.role-section h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #a0aec0; /* світло-сірий */
+    font-weight: 600;
+}
+
+/* Links inside role section */
+.role-section a {
+    display: block;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #e2e8f0;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.role-section a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+
+/* Active link (якщо додаси клас active) */
+.role-section a.active {
+    background-color: #4f46e5;
+    color: white;
+    font-weight: 500;
+}
+
+/* ================= Main content ================= */
+main {
+    grid-area: content;
+    padding: 1rem 2rem;
+    background: #ecf0f1;
+}
+
+/* ================= Footer ================= */
+footer {
+    grid-area: footer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    gap: 10px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    color: #f0f0f0;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+    .page-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "content"
+            "footer";
+    }
+
+    aside.sidebar {
+        display: none;
+    }
+}

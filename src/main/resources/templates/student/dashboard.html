@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/dashboard}">
+</head>
+<body>
+
+<main layout:fragment="content">
+
+  <h1>🎓 Student Dashboard</h1>
+  <div th:if="${error}" class="alert alert-danger">
+    <p th:text="${error}"></p>
+  </div>
+  <div th:if="${paymentSuccess}" class="alert-success">
+    <p th:text="${paymentSuccess}"></p>
+  </div>
+
+  <h2>📊 Course Progress</h2>
+
+  <div th:if="${progressMap == null or #maps.isEmpty(progressMap)}">
+    <p>No courses in progress yet.</p>
+  </div>
+
+  <div th:if="${progressMap != null}"
+       th:each="entry : ${progressMap}">
+
+    <p th:text="${entry.key.title}">Course Name</p>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar"
+           th:style="'width:' + ${entry.value} + '%;'"
+           th:text="${entry.value} + '%'">
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h2 th:text="${totalEnrollments}">0</h2>
+      <p>Total Enrollments</p>
+    </div>
+
+    <div class="stat-card">
+      <h2 th:text="${paidCount}">0</h2>
+      <p>Paid Courses</p>
+    </div>
+
+  </div>
+
+  <h2>📚 Recent Courses</h2>
+
+  <div th:if="${#lists.isEmpty(recentEnrollments)}">
+    <p>You are not enrolled in any courses yet.</p>
+  </div>
+
+  <div class="course-grid">
+    <div class="course-card" th:each="e : ${recentEnrollments}">
+      <h3 th:text="${e.course.title}"></h3>
+      <p>
+        Status:
+        <span th:text="${e.status}">ENROLLED</span>
+      </p>
+      <p>
+        Enrolled at:
+        <span th:text="${#temporals.format(e.enrolledAt, 'dd.MM.yyyy')}">-</span>
+      </p>
+
+      <!-- 🔵 PROGRESS INSIDE CARD (НОВЕ, але не ламає старе) -->
+      <div th:if="${progressMap != null}">
+        <div class="mini-progress-container">
+          <div class="mini-progress-bar"
+               th:style="'width:' + ${progressMap[e.course]} + '%;'">
+          </div>
+        </div>
+        <small th:text="${progressMap[e.course]} + '%'"></small>
+      </div>
+
+      <div th:if="${e.status == T(home.e_learning.util.EnrollmentStatus).PENDING_PAYMENT}">
+        <form th:action="@{/payment/create/{id}(id=${e.id})}" method="post">
+          <button type="submit" class="pay-btn">
+            💳 Secure Payment
+          </button>
+        </form>
+      </div>
+      <a th:if="${e.status.name() == 'ACTIVE'}"
+         th:href="@{/student/enrollments/{id}(id=${e.id})}"
+         class="btn-primary">
+        ▶ Continue
+      </a>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a th:href="@{/student/courses}" class="btn-primary">
+      📚 Browse Courses
+    </a>
+    <a th:href="@{/student/enrollments}" class="btn-primary">
+      📖 My Enrollments
+    </a>
+  </div>
+
+</main>
+</body>
+</html>

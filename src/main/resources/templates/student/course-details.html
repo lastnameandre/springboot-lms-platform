@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::content})">
+
+<div th:fragment="content">
+    <p th:if="${enrollment.status.name() == 'WAITING_FINAL'}">
+        ⏳ Waiting for final grading
+    </p>
+    <a th:if="${enrollment.status.name() == 'COMPLETED'}"
+       th:href="@{/certificate/{id}(id=${enrollment.course.id})}">
+        🎓 Download Certificate
+    </a>
+    <h2 th:text="${course.title}"></h2>
+    <p th:text="${course.description}"></p>
+
+    <div class="lecture-card"
+         th:each="lecture : ${course.lectures}">
+
+        <h3 th:text="${lecture.title}"></h3>
+
+        <a th:href="@{/student/lectures/{id}(id=${lecture.id})}"
+           class="btn">Start Lecture</a>
+
+    </div>
+
+</div>
+</html>

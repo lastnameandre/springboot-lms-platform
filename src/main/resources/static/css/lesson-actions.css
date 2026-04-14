@@ -1,0 +1,39 @@
+.lesson-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+/* ===== Lesson Content Display ===== */
+.lesson-content-display {
+    width: 90%;               /* майже вся ширина екрану */
+    max-width: 1200px;        /* обмеження на дуже великі екрани */
+    margin: 2rem auto;        /* відступи зверху/знизу та центрування */
+    padding: 1rem 1.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    line-height: 1.6;
+    font-size: 1rem;
+    overflow-wrap: break-word; /* щоб довгі слова переносились */
+}
+
+/* Стилізація заголовків всередині контенту (якщо є HTML) */
+.lesson-content-display h1,
+.lesson-content-display h2,
+.lesson-content-display h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Стилізація списків всередині контенту */
+.lesson-content-display ul,
+.lesson-content-display ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Посилання всередині контенту */
+.lesson-content-display a {
+    color: #3498db;
+    text-decoration: underline;
+}

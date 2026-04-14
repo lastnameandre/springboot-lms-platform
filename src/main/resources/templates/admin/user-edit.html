@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+    <h1>Edit User</h1>
+
+    <form th:action="@{/admin/users/updateRoles}" method="post">
+
+        <input type="hidden" name="userId" th:value="${user.id}">
+
+        <h2 th:text="${user.username}"></h2>
+
+        <div th:each="role : ${roles}">
+
+            <label>
+                <input type="checkbox"
+                       name="roleIds"
+                       th:value="${role.id}"
+                       th:checked="${user.roles.contains(role)}">
+
+                <span th:text="${role.name}"></span>
+            </label>
+
+        </div>
+
+        <button type="submit">Save Roles</button>
+
+    </form>
+
+</main>
+</body>
+</html>

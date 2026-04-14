@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <div class="dashboard-container">
+        <h1>Welcome, <span th:text="${#authentication.name}">User</span> 👋</h1>
+        <p>You are being redirected to your personal dashboard...</p>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Preview</title>
+    <link rel="stylesheet" th:href="@{/css/quiz-preview.css}"/>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <div class="preview-wrapper">
+
+        <h2>Quiz Preview</h2>
+
+        <div th:each="question : ${questions}" class="preview-question">
+
+            <h4 th:text="${question.text}">Question text</h4>
+
+            <div class="preview-answers">
+
+                <label th:each="answer : ${question.answers}"
+                       th:classappend="${answer.correct} ? 'correct-answer'"
+                       class="preview-answer">
+
+                    <input type="radio"
+                           th:name="'question-' + ${question.id}"
+                           disabled/>
+
+                    <span th:text="${answer.text}">Answer text</span>
+
+                </label>
+
+            </div>
+        </div>
+
+        <div class="preview-actions">
+            <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz(
+                courseId=${courseId},
+                lessonId=${lessonId})}"
+               class="btn-secondary">Back to Quiz</a>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate</title>
+  <link rel="stylesheet" th:href="@{/css/certificate.css}">
+</head>
+<body>
+<main layout:fragment="content">
+  <div class="certificate-card">
+    <h1>Certificate of Completion</h1>
+    <p>Student: <strong th:text="${certificate.student.username}">Student Name</strong></p>
+    <p>Course: <strong th:text="${certificate.course.title}">Course Title</strong></p>
+    <p>Date: <strong th:text="${#temporals.format(certificate.issuedAt, 'dd MMMM yyyy')}">01 Jan 2026</strong></p>
+    <p>Certificate Code: <strong th:text="${certificate.certificateCode}">UUID</strong></p>
+  </div>
+</main>
+</body>
+</html>

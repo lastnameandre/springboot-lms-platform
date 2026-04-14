@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Quizzes</title>
+    <link rel="stylesheet" th:href="@{/css/quiz.css}">
+</head>
+<body>
+<main layout:fragment="content">
+    <h2>Available Quizzes</h2>
+    <div class="quiz-grid">
+        <div class="quiz-card" th:each="q : ${quizzes}">
+            <h3 th:text="${q.title}"></h3>
+            <p th:text="${q.description}"></p>
+            <a th:href="@{/student/quiz/start/{id}(id=${q.id})}" class="btn-primary">Start Quiz</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>courses</title>
+    <link rel="stylesheet" th:href="@{/css/course-cards.css}">
+    <link rel="stylesheet" th:href="@{/css/pagination.css}">
+    <link rel="stylesheet" th:href="@{/css/search-form.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+    <h2>Available Courses</h2>
+
+    <div class="course-grid">
+
+        <div class="course-card" th:each="c : ${courses.content}">
+
+            <h3 th:text="${c.title}"></h3>
+            <p th:text="${c.description}"></p>
+
+            <!-- Якщо НЕ записаний -->
+            <form th:if="${!enrolledIds.contains(c.id)}"
+                  th:action="@{/student/courses/enroll/{id}(id=${c.id})}"
+                  method="post">
+                <input type="hidden" th:csrf/>
+                <button type="submit">Enroll</button>
+            </form>
+
+            <!-- Якщо записаний -->
+            <span th:if="${enrolledIds.contains(c.id)}"
+                  class="badge-active">
+            ✅ Enrolled
+        </span>
+        </div>
+    </div>
+</main>
+</body>
+</html>

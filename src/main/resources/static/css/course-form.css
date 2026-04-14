@@ -1,0 +1,65 @@
+/* ===== Form Container ===== */
+
+.form-card {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Headline ===== */
+
+.form-card h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* ===== Form Groups ===== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+/* ===== Inputs ===== */
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 0.95rem;
+    transition: border 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* ===== Button ===== */
+
+.btn-save {
+    padding: 0.6rem 1.2rem;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.btn-save:hover {
+    background: #27ae60;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate</title>
+  <link rel="stylesheet" th:href="@{/css/certificate.css}">
+</head>
+<body>
+<main>
+
+  <div class="certificate-card">
+    <h1>🎓 Certificate of Completion</h1>
+    <p>Student: <span th:text="${certificate.student.fullName}"></span></p>
+    <p>Course: <span th:text="${certificate.course.title}"></span></p>
+    <p>Issued at: <span th:text="${#temporals.format(certificate.issuedAt,'dd MMM yyyy')}"></span></p>
+    <p>Certificate Code: <span th:text="${certificate.certificateCode}"></span></p>
+  </div>
+
+</main>
+</body>
+</html>

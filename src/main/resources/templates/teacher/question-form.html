@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${question.id == null} ? 'New Question' : 'Edit Question'">Question Form</title>
+    <link rel="stylesheet" th:href="@{/css/lesson-form.css}">
+    <link rel="stylesheet" th:href="@{/css/lesson-actions.css}">
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <div class="form-wrapper">
+
+        <h2 class="form-title" th:text="${question.id == null} ? 'New Question' : 'Edit Question'"></h2>
+
+        <div class="form-wrapper">
+
+            <h2 th:text="${question.id == null} ? 'New Question' : 'Edit Question'"></h2>
+
+            <!-- CREATE FORM -->
+            <form th:if="${question.id == null}"
+                  th:action="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions(courseId=${lesson.course.id},lessonId=${lesson.id})}"
+                  th:object="${question}" method="post">
+
+                <div class="form-group">
+                    <label>Question Text</label>
+                    <textarea th:field="*{text}" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Create</button>
+            </form>
+
+            <!-- EDIT FORM -->
+            <form th:unless="${question.id == null}"
+                  th:action="@{/teacher/courses/{courseId}/lessons/{lessonId}/quiz/questions/{questionId}(courseId=${lesson.course.id},lessonId=${lesson.id},questionId=${question.id})}"
+                  th:object="${question}" method="post">
+
+                <div class="form-group">
+                    <label>Question Text</label>
+                    <textarea th:field="*{text}" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Update</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+</body>
+</html>

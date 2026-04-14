@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Course: ' + ${course.title}">Course Detail</title>
+    <link rel="stylesheet" th:href="@{/css/courses-table.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+    <h2 th:text="${course.title}">Course Title</h2>
+    <p th:text="${course.description}">Course description</p>
+
+    <div class="table-actions">
+        <a th:href="@{/teacher/courses/{id}/students(id=${course.id})}"
+           class="btn-table btn-edit">
+            👨‍🎓 Students & Final Grading
+        </a>
+        <a th:href="@{/teacher/courses}" class="btn-table btn-view">← Back to Courses</a>
+        <a th:href="@{/teacher/courses/{courseId}/lessons/new(courseId=${course.id})}"
+           class="btn-table btn-view">+ Add Lesson</a>
+    </div>
+    <div class="table-wrapper" style="margin-top:1rem;">
+        <table>
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Lesson Title</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="lesson, iterStat : ${lessons}">
+                <td th:text="${iterStat.count}">1</td>
+                <td th:text="${lesson.title}">Lesson Title</td>
+                <td class="table-actions">
+                    <!-- VIEW LESSON -->
+                    <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/view(courseId=${course.id},lessonId=${lesson.id})}"
+                       class="btn-table btn-view">View</a>
+                    <a th:href="@{/teacher/courses/{courseId}/lessons/{lessonId}/edit(courseId=${course.id}, lessonId=${lesson.id})}"
+                       class="btn-table btn-edit">Edit</a>
+
+                    <form th:action="@{/teacher/courses/{courseId}/lessons/{lessonId}/delete(courseId=${course.id}, lessonId=${lesson.id})}"
+                          method="post" style="display:inline;">
+                        <button type="submit" class="btn-table btn-delete"
+                                onclick="return confirm('Are you sure you want to delete this lesson?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(lessons)}">
+                <td colspan="3">No lessons yet. Add your first lesson.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+</body>
+</html>

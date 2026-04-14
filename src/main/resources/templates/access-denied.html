@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Restricted</title>
+    <link rel="stylesheet" th:href="@{/css/info.css}">
+</head>
+<body>
+
+<div class="info-container">
+    <h1>Access Restricted</h1>
+
+    <p th:text="${errorMessage}">
+        Your account is awaiting role assignment.
+    </p>
+
+    <form th:action="@{/logout}" method="post" >
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+</body>
+</html>

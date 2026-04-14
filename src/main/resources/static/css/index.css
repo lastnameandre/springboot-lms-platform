@@ -1,0 +1,142 @@
+.page-grid {
+    display: grid;
+    grid-template-rows: 10% auto  auto 10%;
+    grid-template-areas:
+        "header"
+        "banner"
+        "features"
+        "footer";
+    min-height: 100vh;
+}
+
+/* ================= Header ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #2c3e50;
+    min-height: 40px;
+}
+
+/* Лого */
+header .logo a {
+    color: white;           /* білий колір букв */
+    text-decoration: none;  /* прибираємо підкреслення */
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Меню користувача */
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Білі тексти всередині user-menu */
+.user-menu div,
+.user-menu span,
+.user-menu a,
+.user-menu button {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    background: none;       /* кнопки без фону */
+    border: none;           /* кнопки без рамки */
+    cursor: pointer;
+}
+
+/* Hover-ефекти для лінків */
+.user-menu a:hover {
+    text-decoration: underline;
+    color: #f0f0f0;
+}
+
+/* Відображення форми logout inline */
+.user-menu form {
+    display: inline-flex;
+}
+
+/* ================= Banner ================= */
+.banner {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+}
+
+.banner .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.banner .cta-buttons a.btn {
+    background: white;
+    color: #6c5ce7;
+    padding: 0.7rem 1.5rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.banner .cta-buttons a.btn:hover {
+    background: #f0f0f0;
+}
+
+/* ================= Features ================= */
+.features ul {
+    display: flex;
+    flex-wrap: wrap;       /* важливо! дозволяє переносити на наступний ряд */
+    gap: 1rem;             /* відступи між картками */
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.features li {
+    background: white;
+    padding: 1.2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex: 1 1 220px;       /* мінімальна ширина 220px, дозволяє рости */
+    max-width: 300px;      /* щоб не розтягувалася занадто */
+    text-align: center;
+}
+
+/* ================= Footer ================= */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    gap: 10px;
+}
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+.footer-copy {
+    color: white;
+    margin: 0;
+    font-size: 0.9rem;
+}
+.footer-links a:hover {
+    text-decoration: underline;
+    color: #f0f0f0;
+}
+
+
+

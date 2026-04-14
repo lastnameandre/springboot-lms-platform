@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Enrollments</title>
+    <link rel="stylesheet" th:href="@{/css/student.css}">
+</head>
+
+<body>
+<main layout:fragment="content">
+
+    <h2>My Enrollments</h2>
+
+    <div class="course-grid">
+        <div class="course-card"
+             th:each="e : ${enrollments}">
+
+            <h3 th:text="${e.course.title}">Course title</h3>
+
+            <p>Status:
+                <span class="status"
+                      th:text="${e.status}">ACTIVE</span>
+            </p>
+
+            <!-- Active course -->
+            <a th:href="@{/student/enrollments/{id}(id=${e.id})}"
+               class="btn-primary"
+               th:if="${e.status.name() == 'ACTIVE'}">
+                Continue Learning
+            </a>
+
+            <!-- Waiting for final grading -->
+            <span th:if="${e.status.name() == 'WAITING_FINAL'}"
+                  class="btn-primary disabled">
+    Waiting for final grading
+</span>
+
+            <!-- Completed course -->
+            <a th:href="@{/student/enrollments/{id}/certificate(id=${e.id})}"
+               class="btn-primary"
+               th:if="${e.status.name() == 'COMPLETED'}">
+                View Certificate
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

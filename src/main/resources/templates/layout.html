@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body class="page-grid">
+<header th:replace="~{/fragments/header :: header}"></header>
+<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+<main layout:fragment="content">Content</main>
+<footer th:replace="~{/fragments/footer :: footer}"></footer>
+<th:block layout:fragment="pageScripts"></th:block>
+</body>
+</html>

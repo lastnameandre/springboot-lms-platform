@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<main layout:fragment="content">
+
+    <h1>👥 Users</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Enabled</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="u : ${users}">
+
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.email}"></td>
+
+            <td>
+                <span th:each="r : ${u.roles}" th:text="${r.name} + ' '"></span>
+            </td>
+
+            <td th:text="${u.enabled}"></td>
+
+            <td>
+                <a th:href="@{/admin/users/edit/{id}(id=${u.id})}">
+                    Edit
+                </a>
+                <form th:action="@{/admin/users/delete/{id}(id=${u.id})}"
+                      method="post"
+                      style="display:inline">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+
+        </tr>
+    </table>
+</main>
+</body>
+</html>

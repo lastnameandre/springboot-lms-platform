@@ -1,0 +1,43 @@
+.page-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Контент розтягується */
+main {
+    flex: 1;
+}
+
+/* Контейнер */
+.info-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Заголовок */
+.info-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+}
+
+/* Текст */
+.info-content {
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Посилання в тексті */
+.info-content a {
+    color: #6c5ce7;
+    text-decoration: none;
+}
+
+.info-content a:hover {
+    text-decoration: underline;
+}

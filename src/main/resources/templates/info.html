@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Information</title>
+    <link rel="stylesheet" th:href="@{/css/info.css}" />
+    <link rel="stylesheet" th:href="@{/css/index.css}" />
+</head>
+<body class="page-layout">
+
+<header th:replace="~{/fragments/header :: header}"></header>
+
+<main class="info-container">
+    <h1 th:text="${title}">info</h1>
+
+    <div class="info-content" th:utext="${content}">
+        Page content here
+    </div>
+</main>
+
+<footer th:replace="~{/fragments/footer :: footer}"></footer>
+
+</body>
+</html>

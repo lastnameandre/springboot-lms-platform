@@ -1,0 +1,186 @@
+/* ===== Page Wrapper ===== */
+
+.form-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== Titles ===== */
+
+.form-wrapper h2,
+.form-wrapper h3 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* ===== Quiz Title Input ===== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ===== Buttons ===== */
+
+.form-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background: #4338ca;
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+.btn-table {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.btn-edit:hover {
+    background: #bae6fd;
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+}
+
+.btn-delete:hover {
+    background: #fecaca;
+}
+
+/* ===== Question Card ===== */
+
+.question-wrapper {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: 0.2s ease;
+}
+
+.question-wrapper:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.question-wrapper h4 {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* ===== Answers inside question ===== */
+
+.answer-option-wrapper {
+    margin-bottom: 6px;
+}
+
+.answer-option {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: #f9fafb;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.answer-option span:last-child {
+    font-weight: 600;
+}
+
+/* ===== Correct Answer Highlight ===== */
+
+.answer-option span[style*="color:green"] {
+    color: #16a34a !important;
+}
+
+/* ===== Horizontal Line ===== */
+
+hr {
+    margin: 25px 0;
+    border: none;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+
+    .form-wrapper {
+        padding: 10px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-table {
+        width: 100%;
+        text-align: center;
+    }
+}
